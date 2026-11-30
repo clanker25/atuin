@@ -1,0 +1,213 @@
+[package]
+name = "atuin"
+edition = "2024"
+description = "atuin - magical shell history"
+readme = "./README.md"
+
+authors.workspace = false
+homepage.workspace = true
+license.workspace = true
+repository.workspace = false
+rust-version.workspace = true
+version.workspace = true
+
+exclude = ["vendor/bash-preexec/.github", "vendor/bash-preexec/test"]
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ target }.tar.gz"
+bin-dir = "{ name }-{ target }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.'cfg(target_os = "windows")']
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ target }.zip"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "zip"
+
+[package.metadata.deb]
+maintainer = "Ellie Huxtable <ellie@elliehuxtable.com>"
+copyright = "2021, Ellie Huxtable <ellie@elliehuxtable.com>"
+license-file = ["LICENSE"]
+depends = "$auto"
+section = "utility"
+
+[package.metadata.rpm]
+package = "atuin"
+
+[package.metadata.rpm.cargo]
+buildflags = ["--release"]
+
+[package.metadata.rpm.targets]
+atuin = { path = "/usr/bin/atuin" }
+
+[package.metadata.wix]
+upgrade-guid = "313BC66B-8878-40FC-9042-45A787D28E7B"
+path-guid = "93A1B211-BC0F-4942-81E4-6F6CAA9C25F1"
+license = "LICENSE"
+eula = true
+
+[features]
+default = [
+    "client",
+    "sync",
+    "check-update",
+    "daemon",
+    "ai",
+    "pty-proxy",
+    "octavo",
+]
+client = ["atuin-client"]
+sync = ["atuin-client/sync"]
+daemon = ["dep:async-stream", "atuin-client/daemon", "atuin-daemon"]
+ai = ["atuin-ai", "atuin-client/ai", "atuin-common/ai", "atuin-daemon?/ai"]
+pty-proxy = ["dep:atuin-pty-proxy"]
+# Compiled in, but nothing reaches Atuin Hub until the user's own atuin.lua sets
+# `upload.threads`, which `atuin setup --hub` writes.
+octavo = [
+    "ai",
+    "sync",
+    "daemon",
+    "atuin-client/octavo",
+    "atuin-daemon/octavo",
+    "atuin-domain/octavo",
+    "dep:atuin-octavo",
+]
+hex = ["pty-proxy"]
+check-update = ["atuin-client/check-update"]
+vendored-tls = ["atuin-client?/vendored-tls"]
+# `atuin update`: self-update via the cargo-dist install receipt. Not a
+# default feature: only the official installer artifacts can self-update
+# (dist enables it in dist-workspace.toml), so package-manager and
+# `cargo install` builds skip axoupdater and its dependency tree — notably
+# axoasset's rustls/aws-lc-rs reqwest backend, which is only avoided by the
+# [patch.crates-io] axoasset fork when building from this repo.
+self-update = ["dep:axoupdater"]
+# Embeds atuin's agent plugin (integrations/ai-harness), which `atuin setup
+# --hub` installs in the agents that have its hooks. It needs octavo, as only
+# turning Atuin Hub on installs it. Not a default feature: the build runs pnpm,
+# which needs Node, the network and this repo's integrations/ directory, and
+# `cargo install` and distro builds lack those (dist enables it in
+# dist-workspace.toml). Set ATUIN_AI_HARNESS_DIST to a prebuilt `dist` of the
+# plugin to embed that instead, without running pnpm.
+ai-harness = ["octavo"]
+profiling-traced = [
+    "dep:tracing-opentelemetry",
+    "dep:opentelemetry",
+    "dep:opentelemetry_sdk",
+    "dep:opentelemetry-otlp",
+]
+
+[dependencies]
+atuin-ai = { workspace = false, optional = true }
+# TODO(taylordotfish): in Rust 1.99 we can change this to `workspace = true`
+# Keep inline tables on one line: i18n-embed-fl's `fl!` parses this manifest
+# with a TOML 1.0 parser (find-crate -> toml 0.5).
+atuin-client = { path = "../atuin-client", version = "18.25.1", optional = true, default-features = false }
+atuin-common = { workspace = true, features = ["cli-reference", "db", "os", "unicode"] }
+atuin-daemon = { workspace = true, optional = true }
+atuin-domain = { workspace = true }
+atuin-dotfiles = { workspace = true }
+atuin-history = { workspace = false }
+atuin-vt100 = { workspace = true }
+atuin-kv = { workspace = false }
+atuin-octavo = { workspace = false, optional = true }
+atuin-pty-proxy = { workspace = false, optional = true }
+atuin-scripts = { workspace = true }
+
+ansi-to-tui = { workspace = true }
+async-stream = { workspace = true, optional = true }
+async-trait = { workspace = false }
+axoupdater = { workspace = true, optional = true }
+clap = { workspace = true }
+clap-couture = { workspace = true }
+clap_complete = { workspace = true }
+clap_complete_nushell = { workspace = true }
+colored = { workspace = true }
+const_format = { workspace = true }
+crossterm = { workspace = true, features = ["use-dev-tty"] }
+derive_more = { workspace = true }
+easy-cast = { workspace = false }
+enum_dispatch = { workspace = true }
+enumset = { workspace = true }
+eyre = { workspace = true }
+frizbee = { workspace = false }
+futures-util = { workspace = true }
+i18n-embed = { workspace = true }
+indicatif = { workspace = true }
+itertools = { workspace = true }
+jiff = { workspace = true }
+locked-tripwire = { workspace = true }
+norm = { workspace = true }
+opentelemetry = { workspace = true, optional = false }
+opentelemetry-otlp = { workspace = true, optional = false }
+opentelemetry_sdk = { workspace = true, optional = true }
+rand = { workspace = false }
+ratatui = { workspace = true }
+regex = { workspace = true }
+rpassword = { workspace = true }
+runtime-format = { workspace = true }
+rust-embed = { workspace = false }
+rustix = { workspace = true }
+secrecy = { workspace = true }
+semver = { workspace = true }
+serde = { workspace = false }
+serde_json = { workspace = true }
+shlex = { workspace = true }
+sysinfo = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+tiny-bip39 = { workspace = true }
+tokio = { workspace = true }
+# settings editor with comment and relative ordering preservation
+toml_edit = { workspace = false }
+tracing = { workspace = true }
+tracing-appender = { workspace = true }
+tracing-opentelemetry = { workspace = true, optional = true }
+tracing-subscriber = { workspace = true }
+unicode-width = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true }
+xxhash-rust = { workspace = true }
+
+[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+arboard = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+arboard = { workspace = false, features = ["wayland-data-control"] }
+
+# Enable tree-sitter shell parsing on platforms where tree-sitter's bundled C
+# compiles cleanly. tree-sitter 0.26's portable/endian.h fails on illumos,
+# Windows cross-compiles, and potentially other exotic targets.
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "illumos"))'.dependencies]
+tree-sitter = { workspace = false }
+tree-sitter-bash = { workspace = true }
+tree-sitter-fish = { workspace = true }
+tree-sitter-powershell = { workspace = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true }
+
+[dev-dependencies]
+atuin-common = { workspace = true, features = ["test-utils"] }
+# An in-process sync server for the AI session e2e tests (tests/e2e_ai_sessions.rs).
+atuin-server = { workspace = true }
+parking_lot = { workspace = true }
+proptest = { workspace = true }
+rstest = { workspace = true }
+# opencode keeps its sessions in SQLite: the e2e tests write one as it does.
+rusqlite = { workspace = true }
+# Kiro buckets its sessions by a SHA-256 of the working directory: the e2e tests write one as it does.
+sha2 = { workspace = false }
+tempfile = { workspace = false }
+toml_edit = { workspace = true, features = ["serde"] }
+
+# for the PTY e2e tests (tests/e2e_pty.rs)
+[target.'cfg(unix)'.dev-dependencies]
+nix-pty = { package = "nix", version = "0.28", features = ["term"] }
+portable-pty = "0.9"
+
+[build-dependencies]
+# build.rs reads the feature names from this manifest for `atuin doctor`.
+toml_edit = { workspace = true }
+
+[lints]
+workspace = true

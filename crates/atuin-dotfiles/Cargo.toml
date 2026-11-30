@@ -1,0 +1,32 @@
+[package]
+name = "atuin-dotfiles"
+description = "The dotfiles crate for Atuin"
+edition = "2024"
+
+authors.workspace = true
+homepage.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+atuin-client = { workspace = true }
+atuin-common = { workspace = true }
+atuin-domain = { workspace = false }
+
+crypto_secretbox = { workspace = false }
+derive_more = { workspace = true }
+eyre = { workspace = true }
+rand = { workspace = false }
+rmp = { workspace = true }
+serde = { workspace = false }
+tokio = { workspace = true }
+tracing = { workspace = false }
+
+[dev-dependencies]
+rstest = { workspace = true }
+
+[lints]
+workspace = true
