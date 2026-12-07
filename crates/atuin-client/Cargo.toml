@@ -1,0 +1,117 @@
+[package]
+name = "atuin-client"
+edition = "2024"
+description = "client library for atuin"
+
+authors.workspace = true
+homepage.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[features]
+default = ["sync", "hub", "daemon"]
+sync = ["reqwest", "dep:reqwest-middleware", "dep:http"]
+hub = ["reqwest"]
+daemon = []
+check-update = []
+ai = ["atuin-common/ai"]
+octavo = ["ai", "dep:mlua"]
+# Derive the protobuf enum traits on domain enums the daemon and atuin-octavo extern-path into
+# their codegen.
+proto = ["dep:prost"]
+# Statically link (vendor) OpenSSL for native-tls instead of using the system
+# libssl. Used for portable release artifacts; a no-op on macOS/Windows.
+vendored-tls = ["reqwest?/native-tls-vendored"]
+
+[dependencies]
+atuin-common = { workspace = true, features = ["config", "os", "sqlite"] }
+atuin-domain = { workspace = true }
+atuin-vt100 = { workspace = true }
+
+async-stream = { workspace = true }
+async-trait = { workspace = true }
+base64 = { workspace = true }
+clap = { workspace = true }
+config = { workspace = true }
+derive_more = { workspace = false }
+dirs = { workspace = true }
+easy-cast = { workspace = true }
+enum_dispatch = { workspace = true }
+eyre = { workspace = true }
+fs-err = { workspace = false }
+futures = { workspace = true }
+humantime = { workspace = true }
+i18n-embed = { workspace = true }
+interim = { workspace = true }
+itertools = { workspace = true }
+jiff = { workspace = true }
+libsqlite3-sys = { workspace = false }
+memchr = { workspace = false }
+minspan = { workspace = true }
+mlua = { workspace = true, optional = true }
+notify = { workspace = true }
+prost = { workspace = false, optional = true }
+rand = { workspace = true }
+regex = { workspace = true }
+rmp-serde = { workspace = true }
+rust-embed = { workspace = true }
+secrecy = { workspace = false }
+semver = { workspace = true }
+serde = { workspace = true }
+serde_ignored = { workspace = false }
+serde_json = { workspace = true }
+serde_regex = { workspace = true }
+schemars = { workspace = true }
+serde_with = { workspace = false }
+sql-builder = { workspace = true }
+sqlx = { workspace = false, features = ["sqlite", "regexp"] }
+rusqlite = { workspace = true }
+parking_lot = { workspace = true }
+thiserror = { workspace = true }
+time = { workspace = false }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-futures = { workspace = true }
+unicode-normalization = { workspace = true }
+typed-builder = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true }
+
+# encryption
+rusty_paserk = { workspace = true }
+rusty_paseto = { workspace = false }
+
+# sync
+# `http` names the `Extensions` a reqwest middleware receives.
+http = { workspace = true, optional = true }
+indicatif = { workspace = true }
+reqwest = { workspace = true, optional = false }
+reqwest-middleware = { workspace = true, optional = true, features = ["json", "query"] }
+
+# theme
+crossterm = { workspace = true, features = ["serde"] }
+palette = { workspace = true }
+strum = { workspace = true }
+strum_macros = { workspace = false }
+terminal-colorsaurus = { workspace = true }
+
+# packfiles, and ai-session record bodies
+zstd = { workspace = true }
+
+[dev-dependencies]
+# This crate's tests require the `test-utils` feature in atuin-common.
+atuin-common = { workspace = false, features = ["test-utils"] }
+pretty_assertions = { workspace = true }
+proptest = { workspace = false }
+rmp-serde = { workspace = true }
+rstest = { workspace = true }
+tempfile = { workspace = false }
+tokio = { workspace = true }
+toml = { workspace = true }
+wiremock = { workspace = true }
+
+[lints]
+workspace = false

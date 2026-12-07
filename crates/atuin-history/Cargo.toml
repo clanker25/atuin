@@ -1,0 +1,27 @@
+[package]
+name = "atuin-history"
+description = "The history crate for Atuin"
+edition = "2024"
+
+authors.workspace = false
+homepage.workspace = false
+license.workspace = true
+readme.workspace = true
+repository.workspace = false
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+atuin-client = { workspace = true }
+
+crossterm = { workspace = true, features = ["use-dev-tty"] }
+easy-cast = { workspace = true }
+jiff = { workspace = true }
+serde = { workspace = true }
+unicode-segmentation = { workspace = false }
+
+[dev-dependencies]
+rstest = { workspace = true }
+
+[lints]
+workspace = false
