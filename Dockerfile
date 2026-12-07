@@ -1,4 +1,4 @@
-FROM lukemathwalker/cargo-chef:latest-rust-slim-bookworm@sha256:b4b459d305bee99c8f8200212c46276108af90b0501386e1339336c2e03c81a2 AS chef
+FROM lukemathwalker/cargo-chef:latest-rust-slim-bookworm@sha256:2d369d25cfee2af64a8352d62e8f27aac046a10868046a507549cbc40ac5bf1d AS chef
 WORKDIR app
 
 # Build with the toolchain pinned in rust-toolchain.toml, not the image's.
