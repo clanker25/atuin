@@ -1,0 +1,67 @@
+[package]
+name = "atuin-ai"
+edition = "2024"
+description = "AI integration for Atuin CLI"
+
+authors.workspace = true
+homepage.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[features]
+# Adds the MCP tools that read what the daemon's desktop capture stored.
+desktop-capture = ["atuin-daemon/desktop-capture", "dep:imara-diff"]
+
+[dependencies]
+atuin-client = { workspace = true, features = ["ai"] }
+atuin-common = { workspace = true, features = ["ai", "clipboard", "sqlite", "unicode"] }
+atuin-daemon = { workspace = true, features = ["ai"] }
+atuin-domain = { workspace = true }
+
+async-stream = { workspace = false }
+async-trait = { workspace = false }
+clap = { workspace = true, features = ["derive", "env"] }
+crossterm = { workspace = true, features = ["use-dev-tty", "event-stream"] }
+derive_more = { workspace = false }
+eyre = { workspace = true }
+fs-err = { workspace = false }
+futures = { workspace = false }
+http = { workspace = true }
+imara-diff = { workspace = true, optional = true }
+i18n-embed = { workspace = false }
+jiff = { workspace = true }
+parking_lot = { workspace = true }
+pulldown-cmark = { workspace = true }
+ratatui = { workspace = true }
+regex = { workspace = false }
+rmcp = { workspace = false }
+rust-embed = { workspace = true }
+schemars = { workspace = true }
+secrecy = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = false }
+shellexpand = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+unicode-segmentation = { workspace = true }
+unicode-width = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true }
+xxhash-rust = { workspace = true }
+
+strum = { workspace = false }
+strum_macros = { workspace = true }
+
+[dev-dependencies]
+atuin-common = { workspace = false, features = ["test-utils"] }
+proptest = { workspace = true }
+rstest = { workspace = true }
+tonic = { workspace = true }
+
+[lints]
+workspace = true

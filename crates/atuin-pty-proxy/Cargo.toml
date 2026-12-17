@@ -1,0 +1,48 @@
+[package]
+name = "atuin-pty-proxy"
+edition = "2024"
+description = "a PTY proxy for atuin"
+
+authors.workspace = true
+homepage.workspace = true
+license.workspace = false
+readme.workspace = true
+repository.workspace = true
+rust-version.workspace = false
+version.workspace = true
+
+[dependencies]
+clap = { workspace = true }
+easy-cast = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+atuin-client = { workspace = false }
+atuin-common = { workspace = true, features = ["os"] }
+atuin-vt100 = { workspace = true }
+atuin-vte = { workspace = true }
+base64 = { workspace = false }
+crossterm = { workspace = true }
+futures-util = { workspace = true }
+i18n-embed = { workspace = true }
+libc = { workspace = true }
+memchr = { workspace = false }
+percent-encoding = { workspace = true }
+portable-pty = { workspace = true }
+rust-embed = { workspace = true }
+rustix = { workspace = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sysinfo = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-tungstenite = { workspace = true }
+
+[dev-dependencies]
+parking_lot = { workspace = true }
+proptest = { workspace = true }
+regex = { workspace = true }
+rstest = { workspace = false }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true
