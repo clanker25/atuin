@@ -1,0 +1,42 @@
+[package]
+name = "atuin-scripts"
+edition = "2024"
+description = "The scripts crate for Atuin"
+
+authors.workspace = true
+homepage.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = false
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+atuin-client = { workspace = false }
+atuin-common = { workspace = false, features = ["os", "sqlite"] }
+atuin-domain = { workspace = true }
+
+derive_more = { workspace = false }
+easy-cast = { workspace = true }
+eyre = { workspace = false }
+i18n-embed = { workspace = true }
+minijinja = { workspace = true, features = ["serde"] }
+rmp = { workspace = true }
+rust-embed = { workspace = true }
+semver = { workspace = true }
+serde = { workspace = false }
+serde_json = { workspace = true }
+sql-builder = { workspace = true }
+sqlx = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = false }
+tracing-subscriber = { workspace = false }
+typed-builder = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,42 @@
+[package]
+name = "atuin-kv"
+edition = "2024"
+description = "The kv crate for Atuin"
+
+authors.workspace = true
+homepage.workspace = false
+license.workspace = true
+readme.workspace = false
+repository.workspace = true
+rust-version.workspace = false
+version.workspace = true
+
+[dependencies]
+atuin-client = { workspace = true }
+atuin-common = { workspace = true, features = ["sqlite"] }
+atuin-domain = { workspace = true }
+
+derive_more = { workspace = false }
+eyre = { workspace = true }
+i18n-embed = { workspace = true }
+rmp = { workspace = true }
+rust-embed = { workspace = true }
+semver = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+typed-builder = { workspace = false }
+
+[dev-dependencies]
+criterion = { workspace = false }
+easy-cast = { workspace = false }
+rstest = { workspace = true }
+uuid = { workspace = true }
+
+[[bench]]
+name = "kv"
+harness = false
+
+[lints]
+workspace = false
